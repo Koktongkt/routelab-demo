@@ -1,5 +1,7 @@
 # RouteLab
 
-[Open the interactive demo](https://koktongkt.github.io/routelab-demo/)
+[Run the demo](https://koktongkt.github.io/routelab-demo/)
 
-Run a booking or receipt test, explore recorded journeys and compare mobile layouts. All examples use sample data. The cancellation bug is intentional.
+Try a booking, find the bug and check the fix. Open **More** for another example or the full tools.
+
+The samples run in your browser. Route and layout reports use recorded results.
