@@ -1,7 +1,8 @@
 # RouteLab
 
-[Run the demo](https://koktongkt.github.io/routelab-demo/)
+RouteLab tests everyday tasks in an app, shows where they fail and checks whether a fix works.
 
-Try a booking, find the bug and check the fix. Open **More** for another example or the full tools.
+- [Cancel a booking](https://koktongkt.github.io/routelab-demo/). See how a room can look cancelled but stay blocked. Try the corrected version and rebook the same slot.
+- [Retry a delivery](https://koktongkt.github.io/routelab-demo/#receipt). Check that two attempts send just one receipt.
 
-The samples run in your browser. Route and layout reports use recorded results.
+Both examples run in your browser with sample data. **More** opens the full test builder and recorded route and layout comparisons.
