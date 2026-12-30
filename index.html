@@ -986,7 +986,7 @@ function designView(box,{comparison:c,shots}){
   const [base,...alt]=c.designs
   let focus=alt.find(d=>d.id===c.recommended)||alt[0]
   let actor=c.metric?.actor||base.cases[0]?.actor
-  const amount=x=>Number.isFinite(x)?Number(x.toFixed(1))+(c.metric?.unit?' '+c.metric.unit:''):'—'
+  const amount=x=>Number.isFinite(x)?Number(x.toFixed(1))+(c.metric?' px':''):'—'
   const value=(d)=>d.delta==null?'':(d.delta>0?'+':'')+amount(d.delta)
   const shift=d=>['top','bottom'].includes(c.metric?.measure) && d.delta!==0?
     amount(Math.abs(d.delta))+(d.delta<0?' higher':' lower'):value(d)
@@ -1006,10 +1006,18 @@ function designView(box,{comparison:c,shots}){
       ${d.patch?`<small>Patch · ${esc(d.patch)}</small>`:''}</details></section>`
   }
   const draw=()=>{
+    const before=base.cases.find(t=>t.actor===actor)
+    const after=focus.cases.find(t=>t.actor===actor)
+    const comparable=Number.isFinite(after?.score)&&Number.isFinite(before?.score)&&after.change!=='blocked'
+    const blocked=focus.cases.filter(t=>t.change==='blocked').length
+    const verdict=[
+      blocked?flag(blocked+' blocked','blocked'):'',
+      !blocked||focus.regressions?flag(focus.regressions+(focus.regressions===1?' regression':' regressions'),focus.regressions?'failed':'verified'):''
+    ].join('')
     box.innerHTML=`<div class="card brief">
       <div class="bar boxhead"><h2>${esc(c.goal)}</h2>${picker('View tester',base.cases.map(t=>[t.actor,t.profile]),actor)}</div>
       <div class="bar boxhead"><div class="pickers">${alt.map(d=>`<button data-design="${esc(d.id)}" class="tag" aria-pressed="${focus.id===d.id}">${esc(d.name)}</button>`).join('')}</div>
-        <div class="delta">${focus.delta!=null?`<b>${esc(shift(focus))}</b><span>${esc(named(c.metric?.actor||'median'))}</span>`:''}${flag(focus.regressions+' regressions',focus.regressions?'failed':'verified')}</div>
+        <div class="delta">${comparable?`<b>${esc(shift({delta:after.score-before.score}))}</b>`:''}${verdict}</div>
       </div>
       ${!c.recommended?'<small>No clear winner under these checks.</small>':''}
       </div><div class="duo">${panel(base,0)}${panel(focus,1)}</div>
@@ -1806,7 +1814,7 @@ async function showStudies(){
   const view=$('#main')
   if(!caps[kind]){
     view.innerHTML=link+`<section class="card studyBlank"><div>${scene(proj.studio?.scene)}</div><h2>${design?'Ready for a design brief':'Connect a project'}</h2>
-    <p>${preview?'Compare two mobile layouts in the Canopy example.':'Add design.json beside the project file to compare alternatives. For a served app, use the build adapter.'}</p>
+    <p>${caps.briefError?'Check the format of design.json.':preview?'Compare two mobile layouts in the Canopy example.':'Add design.json beside the project file to compare alternatives. For a served app, use the build adapter.'}</p>
     ${Object.values(state.studies).some(s=>s.design)?button('sampleDesign','Open Canopy','layers','primary'):''}</section>`
     return
   }
